@@ -1,0 +1,6 @@
+{
+  "name": "TokenAudit by Meterline",
+  "description": "Free LLM API cost optimizer. Audit your current spend across 6 providers and model model downgrades, prompt caching, batch pricing, smart routing, and committed capacity savings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

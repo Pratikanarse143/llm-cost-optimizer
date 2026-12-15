@@ -1,0 +1,27 @@
+# Node.js
+node_modules/
+build/
+dist/
+coverage/
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+
+# Environment variables and secrets
+.env*
+!.env.example
+
+# Logs
+*.log
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# Operating system
+.DS_Store
+Thumbs.db
