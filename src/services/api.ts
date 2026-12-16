@@ -1,3 +1,4 @@
+```typescript
 import axios from 'axios';
 import type {
   InferredFieldKey,
@@ -40,7 +41,13 @@ export interface BackendWorkloadRequest {
   requestsPerMonth: number;
   avgInputTokens: number;
   avgOutputTokens: number;
-  taskType: 'CHAT' | 'CLASSIFICATION' | 'SUMMARIZATION' | 'CODE_GENERATION' | 'RAG_QA' | 'AGENTIC';
+  taskType:
+    | 'CHAT'
+    | 'CLASSIFICATION'
+    | 'SUMMARIZATION'
+    | 'CODE_GENERATION'
+    | 'RAG_QA'
+    | 'AGENTIC';
   qualityRequirement: 'FRONTIER' | 'GOOD_ENOUGH' | 'CHEAPEST';
   repeatedPrefixPct: number;
   batchEligiblePct: number;
@@ -149,11 +156,14 @@ export interface EmailReportResponse {
   message: string;
 }
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
+// Production backend configuration
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  'https://llm-cost-optimizer-api.onrender.com';
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 14000,
+  timeout: 60000,
   headers: {
     'Content-Type': 'application/json',
     Accept: 'application/json',
@@ -209,8 +219,12 @@ export function toBackendWorkloadPayload(
   };
 }
 
-export function fromExtractedWorkload(dto: ExtractedWorkloadDto, idx: number): WorkloadLine {
+export function fromExtractedWorkload(
+  dto: ExtractedWorkloadDto,
+  idx: number,
+): WorkloadLine {
   const normalizedProvider = dto.provider.toLowerCase() as ProviderId;
+
   return {
     id: `ai-${Date.now()}-${idx}`,
     label: dto.name,
@@ -220,7 +234,8 @@ export function fromExtractedWorkload(dto: ExtractedWorkloadDto, idx: number): W
     avgInputTokens: dto.avgInputTokens,
     avgOutputTokens: dto.avgOutputTokens,
     taskType: BACKEND_TO_TASK[dto.taskType] ?? 'chat',
-    qualityRequirement: BACKEND_TO_QUALITY[dto.qualityRequirement] ?? 'good_enough',
+    qualityRequirement:
+      BACKEND_TO_QUALITY[dto.qualityRequirement] ?? 'good_enough',
     repeatedPrefixPct: dto.repeatedPrefixPct,
     batchablePct: dto.batchEligiblePct,
     inferredFields: (dto.inferredFields || []) as InferredFieldKey[],
@@ -233,7 +248,9 @@ export async function getBackendHealth(): Promise<BackendHealthResponse> {
   return response.data;
 }
 
-export async function listBackendModels(provider?: string): Promise<BackendModelPricing[]> {
+export async function listBackendModels(
+  provider?: string,
+): Promise<BackendModelPricing[]> {
   const response = await apiClient.get<BackendModelPricing[]>('/v1/models', {
     params: provider ? { provider } : undefined,
   });
@@ -243,12 +260,20 @@ export async function listBackendModels(provider?: string): Promise<BackendModel
 export async function createBackendWorkload(
   payload: BackendWorkloadRequest,
 ): Promise<BackendWorkloadResponse> {
-  const response = await apiClient.post<BackendWorkloadResponse>('/v1/workloads', payload);
+  const response = await apiClient.post<BackendWorkloadResponse>(
+    '/v1/workloads',
+    payload,
+  );
   return response.data;
 }
 
-export async function parseAiIntake(description: string): Promise<AIIntakeResponse> {
-  const response = await apiClient.post<AIIntakeResponse>('/v1/intake/parse', { description });
+export async function parseAiIntake(
+  description: string,
+): Promise<AIIntakeResponse> {
+  const response = await apiClient.post<AIIntakeResponse>(
+    '/v1/intake/parse',
+    { description },
+  );
   return response.data;
 }
 
@@ -260,12 +285,20 @@ export async function runBackendOptimization(
     title,
     workloads: workloads.map((w) => toBackendWorkloadPayload(w)),
   };
-  const response = await apiClient.post<OptimizationReportData>('/v1/optimize', payload);
+
+  const response = await apiClient.post<OptimizationReportData>(
+    '/v1/optimize',
+    payload,
+  );
   return response.data;
 }
 
-export async function getPublicReport(shareToken: string): Promise<OptimizationReportData> {
-  const response = await apiClient.get<OptimizationReportData>(`/v1/reports/${shareToken}`);
+export async function getPublicReport(
+  shareToken: string,
+): Promise<OptimizationReportData> {
+  const response = await apiClient.get<OptimizationReportData>(
+    `/v1/reports/${shareToken}`,
+  );
   return response.data;
 }
 
@@ -287,6 +320,7 @@ function generateLocalShareToken(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
     return crypto.randomUUID().replace(/-/g, '').slice(0, 14);
   }
+
   return Math.random().toString(36).slice(2, 14);
 }
 
@@ -294,30 +328,51 @@ export function saveLocalReportSnapshot(
   report: OptimizationReportData,
 ): OptimizationReportData {
   const shareToken = report.shareToken || generateLocalShareToken();
-  const saved: OptimizationReportData = { ...report, shareToken };
+
+  const saved: OptimizationReportData = {
+    ...report,
+    shareToken,
+  };
+
   if (typeof window !== 'undefined') {
     try {
       const raw = window.localStorage.getItem(LOCAL_REPORTS_STORAGE_KEY);
-      const map = raw ? (JSON.parse(raw) as Record<string, OptimizationReportData>) : {};
+
+      const map = raw
+        ? (JSON.parse(raw) as Record<string, OptimizationReportData>)
+        : {};
+
       map[shareToken] = saved;
-      window.localStorage.setItem(LOCAL_REPORTS_STORAGE_KEY, JSON.stringify(map));
+
+      window.localStorage.setItem(
+        LOCAL_REPORTS_STORAGE_KEY,
+        JSON.stringify(map),
+      );
     } catch {
       // Ignore storage quota errors
     }
   }
+
   return saved;
 }
 
-export function getLocalReportSnapshot(shareToken: string): OptimizationReportData | null {
+export function getLocalReportSnapshot(
+  shareToken: string,
+): OptimizationReportData | null {
   if (typeof window === 'undefined' || !shareToken) {
     return null;
   }
+
   try {
     const raw = window.localStorage.getItem(LOCAL_REPORTS_STORAGE_KEY);
+
     if (!raw) return null;
+
     const map = JSON.parse(raw) as Record<string, OptimizationReportData>;
+
     return map[shareToken] ?? null;
   } catch {
     return null;
   }
 }
+```
