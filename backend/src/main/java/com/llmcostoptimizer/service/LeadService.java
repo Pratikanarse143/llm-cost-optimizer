@@ -52,7 +52,7 @@ public class LeadService {
 
         String message = sent
                 ? "Optimization report emailed successfully."
-                : "Report saved to database. Configure RESEND_API_KEY on the backend to enable outbound email delivery.";
+                : "Report saved to database, but Resend did not accept the email. Verify RESEND_API_KEY and sender verification, then check backend logs.";
 
         return EmailReportResponseDto.builder()
                 .sent(sent)

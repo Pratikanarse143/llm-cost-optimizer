@@ -64,7 +64,7 @@ public class GeminiIntakeClient {
     public GeminiIntakeClient(
             ObjectMapper objectMapper,
             @Value("${GEMINI_API_KEY:}") String apiKey,
-            @Value("${GEMINI_MODEL:gemini-2.5-flash}") String modelName
+            @Value("${GEMINI_MODEL:gemini-3.5-flash-lite}") String modelName
     ) {
         this.objectMapper = objectMapper;
         this.apiKey = apiKey != null ? apiKey.trim() : "";

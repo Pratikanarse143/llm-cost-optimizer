@@ -27,5 +27,6 @@ public class OptimizationController {
     ) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(reportService.generateAndPersistReport(request));
+                // System.out.println("Hello world");
     }
 }
