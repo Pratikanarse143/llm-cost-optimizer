@@ -1,4 +1,3 @@
-```typescript
 import axios from 'axios';
 import type {
   InferredFieldKey,
@@ -375,4 +374,3 @@ export function getLocalReportSnapshot(
     return null;
   }
 }
-```
