@@ -61,4 +61,40 @@ With an intuitive dashboard, detailed cost breakdowns, and intelligent optimizat
 - Render – Backend Hosting
 - GitHub – Version Control
 
----
+## 🔄 How It Works
+
+TokenAudit follows a simple workflow to help users understand and optimize their LLM expenses.
+
+1. **Enter Workload Details**
+   - Upload or provide workload information for analysis.
+   - Alternatively, enter workload details manually.
+
+2. **AI-Powered Analysis**
+   - Google Gemini AI analyzes the provided workload information.
+   - The system extracts relevant details for cost estimation.
+
+3. **Cost Estimation**
+   - Estimate LLM usage costs based on workload requirements.
+   - Review cost breakdowns through the dashboard.
+
+4. **Optimization Recommendations**
+   - Identify opportunities to reduce API expenses.
+   - Explore model downgrade, prompt caching, batch processing, and intelligent routing recommendations.
+
+5. **Review and Share Reports**
+   - Generate PDF executive reports.
+   - Share reports through unique links.
+   - Deliver reports through email.
+
+## 💡 Optimization Strategies
+
+TokenAudit focuses on practical ways to optimize LLM API spending:
+
+| Strategy | Description |
+|---|---|
+| Model Downgrade | Identify opportunities to use more cost-effective models. |
+| Prompt Caching | Reduce repeated input processing costs where caching is supported. |
+| Batch Processing | Explore batch pricing for suitable workloads. |
+| Intelligent Routing | Select suitable models based on workload requirements. |
+
+
