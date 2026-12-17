@@ -1,4 +1,3 @@
-```java
 package com.llmcostoptimizer.config;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -56,4 +55,3 @@ public class CorsConfig {
         return source;
     }
 }
-```
