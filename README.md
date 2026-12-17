@@ -225,7 +225,7 @@ cd llm-cost-optimizer
 CREATE DATABASE llm_cost_optimizer;
 ```
 
-Flyway automatically manages database migrations when the backend starts.
+**Database Migrations:** TokenAudit uses Flyway to manage database schema changes. When the Spring Boot backend starts, Flyway automatically checks and applies the available migrations.
 
 ### 3. Backend Setup
 
@@ -275,11 +275,7 @@ http://localhost:8081
 
 The React frontend is located in the root project directory.
 
-Open a new terminal in the project root:
-
-```bash
-cd llm-cost-optimizer
-```
+Open a new terminal in the project root directory (the directory containing `package.json`).
 
 Install dependencies:
 
