@@ -153,3 +153,40 @@ The backend processes requests, interacts with PostgreSQL, integrates with Googl
 7. Users can view analysis, optimization recommendations, and reports.
 8. Resend handles email report delivery.
 
+## 📸 Screenshots & Demo Preview
+
+Explore the TokenAudit interface and its key features.
+
+### 🏠 Homepage
+
+![TokenAudit Homepage](screenshots/home.png)
+
+### 📊 Dashboard Preview
+
+![Dashboard Preview](screenshots/dashboard-preview.png)
+
+### 🤖 AI-Powered Workload Analysis
+
+![AI Workload Analysis](screenshots/workload-analysis.png)
+
+### ⚙️ Configured Workloads
+
+![Configured Workloads](screenshots/configured-workloads.png)
+
+### 📑 Financial Breakdown & Optimization Report
+
+![Optimization Report](screenshots/optimization-report.png)
+
+### 📉 Cost Savings Analysis
+
+![Savings Breakdown](screenshots/savings-breakdown.png)
+
+### 💡 Workload-Level Recommendations
+
+![Workload Recommendations](screenshots/recommendations.png)
+
+### 📤 Shareable Reports & Email Delivery
+
+![Sharing and Email Reports](screenshots/sharing-email.png)
+
+---
