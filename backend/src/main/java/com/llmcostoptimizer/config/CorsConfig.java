@@ -13,7 +13,7 @@ import java.util.List;
 @Configuration
 public class CorsConfig {
 
-    @Value("${app.cors.allowed-origins:https://llm-cost-optimizer-self.vercel.app,https://llm-cost-optimizer-h0w55qxy4-pratik-fc79.vercel.app,http://localhost:3000,http://localhost:5173}")
+    @Value("${app.cors.allowed-origins:http://localhost:3000,http://localhost:5173,https://llm-cost-optimizer-self.vercel.app,https://llm-cost-optimizer-hct1ljo84-pratik-fc79.vercel.app}")
     private String allowedOrigins;
 
     @Bean
@@ -29,19 +29,13 @@ public class CorsConfig {
         configuration.setAllowedOrigins(origins);
 
         configuration.setAllowedMethods(List.of(
-                "GET",
-                "POST",
-                "PUT",
-                "PATCH",
-                "DELETE",
-                "OPTIONS"
+                "GET", "POST", "PUT", "PATCH",
+                "DELETE", "OPTIONS"
         ));
 
         configuration.setAllowedHeaders(List.of("*"));
 
-        configuration.setExposedHeaders(List.of(
-                "Content-Disposition"
-        ));
+        configuration.setExposedHeaders(List.of("Content-Disposition"));
 
         configuration.setAllowCredentials(false);
 
