@@ -191,17 +191,18 @@ Explore the TokenAudit interface and its key features.
 
 ## ⚙️ Installation & Setup
 
-Follow these steps to run TokenAudit locally.
+Follow these instructions to run TokenAudit on your local machine.
 
 ### Prerequisites
 
-Make sure you have installed:
+Install the following software:
 
 - Java JDK 21
 - Maven
 - Node.js and npm
 - PostgreSQL
 - Git
+- Visual Studio Code or IntelliJ IDEA
 
 ### 1. Clone the Repository
 
@@ -209,11 +210,24 @@ Make sure you have installed:
 git clone https://github.com/PratikAnarse143/llm-cost-optimizer.git
 ```
 
+Navigate into the project:
+
 ```bash
 cd llm-cost-optimizer
 ```
 
-### 2. Backend Setup
+### 2. Database Setup
+
+1. Install and start PostgreSQL.
+2. Create a database named:
+
+```sql
+CREATE DATABASE llm_cost_optimizer;
+```
+
+Flyway automatically manages database migrations when the backend starts.
+
+### 3. Backend Setup
 
 Navigate to the backend directory:
 
@@ -221,23 +235,46 @@ Navigate to the backend directory:
 cd backend
 ```
 
-Configure your PostgreSQL database and update the backend environment variables.
+Create a `.env` file using the following configuration:
 
-Run the Spring Boot application:
+```env
+PORT=8081
+SPRING_PROFILES_ACTIVE=postgres
+
+DB_URL=jdbc:postgresql://localhost:5432/llm_cost_optimizer
+DB_USERNAME=postgres
+DB_PASSWORD=your_postgresql_password
+
+FLYWAY_ENABLED=true
+
+CORS_ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5173
+
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+
+RESEND_API_KEY=your_resend_api_key
+RESEND_FROM_EMAIL=onboarding@resend.dev
+
+APP_URL=http://localhost:3000
+```
+
+Replace the placeholder values with your actual credentials.
+
+Start the backend:
 
 ```bash
 mvn spring-boot:run
 ```
 
-The backend will start on:
+Backend URL:
 
 ```text
-http://localhost:8080
+http://localhost:8081
 ```
 
-### 3. Frontend Setup
+### 4. Frontend Setup
 
-Open another terminal and navigate to the frontend directory:
+Open a new terminal and navigate to the frontend directory:
 
 ```bash
 cd frontend
@@ -249,30 +286,48 @@ Install dependencies:
 npm install
 ```
 
-Start the development server:
+Create a `.env` file if your frontend configuration requires one:
+
+```env
+VITE_PROXY_TARGET=http://localhost:8081
+```
+
+Start the frontend:
 
 ```bash
 npm run dev
 ```
 
-The frontend will be available at the local URL displayed by Vite, usually:
+Frontend URL:
 
 ```text
-http://localhost:5173
+http://localhost:3000
 ```
 
-### 4. Configure Environment Variables
+### 5. Access the Application
 
-Configure the required environment variables for:
+Once both applications are running, open:
 
-- PostgreSQL database connection
-- Google Gemini API
-- Resend Email API
-- Frontend backend API URL
-- CORS allowed origins
+**Frontend:** http://localhost:3000
 
-Refer to the backend and frontend configuration files for the exact variable names.
+**Backend:** http://localhost:8081
 
-**Important:** Never commit API keys, database passwords, or other sensitive credentials to GitHub.
+### 🔐 Environment Variables
 
+| Variable | Purpose |
+|---|---|
+| PORT | Backend server port |
+| DB_URL | PostgreSQL connection URL |
+| DB_USERNAME | Database username |
+| DB_PASSWORD | Database password |
+| FLYWAY_ENABLED | Enables database migrations |
+| CORS_ALLOWED_ORIGINS | Permitted frontend origins |
+| GEMINI_API_KEY | Google Gemini API key |
+| GEMINI_MODEL | Gemini model used for AI analysis |
+| RESEND_API_KEY | Resend API key for email delivery |
+| RESEND_FROM_EMAIL | Sender email address |
+| APP_URL | Public application URL |
+| VITE_PROXY_TARGET | Backend URL used by the Vite development proxy |
+
+**Security Note:** Never commit `.env` files, database passwords, API keys, or other sensitive credentials to GitHub.
 ---
