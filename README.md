@@ -97,4 +97,59 @@ TokenAudit focuses on practical ways to optimize LLM API spending:
 | Batch Processing | Explore batch pricing for suitable workloads. |
 | Intelligent Routing | Select suitable models based on workload requirements. |
 
+## 🏗️ System Architecture
+
+TokenAudit follows a client-server architecture where the React frontend communicates with the Java Spring Boot backend through REST APIs.
+
+The backend processes requests, interacts with PostgreSQL, integrates with Google Gemini AI for workload analysis, and uses Resend for email delivery.
+
+### Architecture Overview
+
+```text
+                   USER
+                     |
+                     v
+          +----------------------+
+          |   React Frontend     |
+          | TypeScript + Vite    |
+          +----------------------+
+                     |
+                REST APIs
+                     |
+                     v
+          +----------------------+
+          |   Spring Boot API    |
+          |       Java 21        |
+          +----------------------+
+              |       |       |
+              |       |       |
+              v       v       v
+        +---------+ +---------+ +----------+
+        |PostgreSQL| | Gemini  | | Resend   |
+        | Database | |   AI    | | Email API|
+        +---------+ +---------+ +----------+
+```
+
+### Component Responsibilities
+
+| Component | Responsibility |
+|---|---|
+| React Frontend | Provides the user interface and dashboard. |
+| Spring Boot Backend | Handles business logic and REST API requests. |
+| PostgreSQL | Stores application data. |
+| Google Gemini AI | Analyzes workload information and extracts relevant details. |
+| Resend | Handles email report delivery. |
+| Vercel | Hosts the frontend application. |
+| Render | Hosts the backend application. |
+
+### Application Flow
+
+1. Users interact with the React frontend.
+2. The frontend sends requests to the Spring Boot backend.
+3. The backend processes requests and communicates with the required services.
+4. PostgreSQL stores and retrieves application data.
+5. Gemini AI processes workload analysis requests.
+6. The backend returns results to the frontend.
+7. Users can view analysis, optimization recommendations, and reports.
+8. Resend handles email report delivery.
 
