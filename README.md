@@ -189,4 +189,90 @@ Explore the TokenAudit interface and its key features.
 
 ![Sharing and Email Reports](screenshots/sharing-email.png)
 
+## ⚙️ Installation & Setup
+
+Follow these steps to run TokenAudit locally.
+
+### Prerequisites
+
+Make sure you have installed:
+
+- Java JDK 21
+- Maven
+- Node.js and npm
+- PostgreSQL
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/PratikAnarse143/llm-cost-optimizer.git
+```
+
+```bash
+cd llm-cost-optimizer
+```
+
+### 2. Backend Setup
+
+Navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Configure your PostgreSQL database and update the backend environment variables.
+
+Run the Spring Boot application:
+
+```bash
+mvn spring-boot:run
+```
+
+The backend will start on:
+
+```text
+http://localhost:8080
+```
+
+### 3. Frontend Setup
+
+Open another terminal and navigate to the frontend directory:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+The frontend will be available at the local URL displayed by Vite, usually:
+
+```text
+http://localhost:5173
+```
+
+### 4. Configure Environment Variables
+
+Configure the required environment variables for:
+
+- PostgreSQL database connection
+- Google Gemini API
+- Resend Email API
+- Frontend backend API URL
+- CORS allowed origins
+
+Refer to the backend and frontend configuration files for the exact variable names.
+
+**Important:** Never commit API keys, database passwords, or other sensitive credentials to GitHub.
+
 ---
