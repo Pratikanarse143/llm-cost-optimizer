@@ -373,4 +373,28 @@ llm-cost-optimizer/
 ├── vercel.json             # Vercel deployment configuration
 └── index.html               # Frontend HTML entry point
 ```
+
+## 🔮 Future Enhancements
+
+The following improvements are potential future additions to TokenAudit:
+
+- **Multi-Provider Expansion:** Extend support for additional LLM providers and models.
+- **Real-Time Pricing Updates:** Integrate automated model pricing updates.
+- **Budget Monitoring:** Introduce monthly spending limits and budget alerts.
+- **Historical Cost Tracking:** Track API spending and optimization trends over time.
+- **Advanced Analytics:** Provide deeper insights into workload performance and cost efficiency.
+- **Team Collaboration:** Explore shared workspaces and team-level cost management.
+- **Enhanced Reporting:** Introduce additional report formats and analytics exports.
+
+## 👨‍💻 Author
+
+**Pratik Anarse**
+
+- GitHub: [@PratikAnarse143](https://github.com/PratikAnarse143)
+- Project: TokenAudit by Meterline
+
+If you find this project interesting, consider giving the repository a ⭐.
+
 ---
+
+**TokenAudit by Meterline — Understand. Optimize. Save.**
