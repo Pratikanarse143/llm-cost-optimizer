@@ -271,13 +271,14 @@ Backend URL:
 ```text
 http://localhost:8081
 ```
-
 ### 4. Frontend Setup
 
-Open a new terminal and navigate to the frontend directory:
+The React frontend is located in the root project directory.
+
+Open a new terminal in the project root:
 
 ```bash
-cd frontend
+cd llm-cost-optimizer
 ```
 
 Install dependencies:
@@ -286,13 +287,13 @@ Install dependencies:
 npm install
 ```
 
-Create a `.env` file if your frontend configuration requires one:
+Create a `.env` file in the root directory:
 
 ```env
 VITE_PROXY_TARGET=http://localhost:8081
 ```
 
-Start the frontend:
+Start the frontend development server:
 
 ```bash
 npm run dev
@@ -330,4 +331,32 @@ Once both applications are running, open:
 | VITE_PROXY_TARGET | Backend URL used by the Vite development proxy |
 
 **Security Note:** Never commit `.env` files, database passwords, API keys, or other sensitive credentials to GitHub.
+
+## 📁 Project Structure
+
+```text
+llm-cost-optimizer/
+│
+├── .github/
+│   └── workflows/          # GitHub Actions workflows
+│
+├── backend/                # Java Spring Boot backend
+│
+├── screenshots/            # Project screenshots
+│
+├── src/                    # React frontend source code
+│
+├── tests/                  # Project tests
+│
+├── .env.example            # Environment variable template
+├── .gitignore              # Git ignored files
+├── ARCHITECTURE.md         # Architecture documentation
+├── README.md               # Project documentation
+├── package.json            # Frontend dependencies and scripts
+├── package-lock.json       # Dependency lock file
+├── tsconfig.json            # TypeScript configuration
+├── vite.config.ts          # Vite configuration and API proxy
+├── vercel.json             # Vercel deployment configuration
+└── index.html               # Frontend HTML entry point
+```
 ---
