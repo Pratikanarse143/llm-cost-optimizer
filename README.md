@@ -305,32 +305,46 @@ Frontend URL:
 http://localhost:3000
 ```
 
-### 5. Access the Application
+### 5. Environment Variables
 
-Once both applications are running, open:
+TokenAudit requires environment variables to configure the backend and frontend.
 
-**Frontend:** http://localhost:3000
+**Backend configuration**
 
-**Backend:** http://localhost:8081
+Create a `.env` file inside the `backend/` directory.
 
-### 🔐 Environment Variables
+Configure the following variables:
 
-| Variable | Purpose |
+| Variable | Description |
 |---|---|
 | PORT | Backend server port |
 | DB_URL | PostgreSQL connection URL |
-| DB_USERNAME | Database username |
-| DB_PASSWORD | Database password |
+| DB_USERNAME | PostgreSQL username |
+| DB_PASSWORD | PostgreSQL password |
 | FLYWAY_ENABLED | Enables database migrations |
-| CORS_ALLOWED_ORIGINS | Permitted frontend origins |
+| CORS_ALLOWED_ORIGINS | Allowed frontend origins |
 | GEMINI_API_KEY | Google Gemini API key |
 | GEMINI_MODEL | Gemini model used for AI analysis |
-| RESEND_API_KEY | Resend API key for email delivery |
+| RESEND_API_KEY | Resend API key |
 | RESEND_FROM_EMAIL | Sender email address |
-| APP_URL | Public application URL |
-| VITE_PROXY_TARGET | Backend URL used by the Vite development proxy |
+| APP_URL | Application URL |
 
-**Security Note:** Never commit `.env` files, database passwords, API keys, or other sensitive credentials to GitHub.
+**Frontend configuration**
+
+Create a `.env` file in the project root directory.
+
+```env
+VITE_PROXY_TARGET=http://localhost:8081
+```
+
+This configures the Vite development server to forward API requests to the Spring Boot backend.
+
+### 🔐 Security Guidelines
+
+- Never commit `.env` files to GitHub.
+- Never expose API keys or database passwords in frontend code.
+- Keep Gemini and Resend API keys in the backend environment.
+- Use secure environment variables for production deployments.
 
 ## 📁 Project Structure
 
